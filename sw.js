@@ -1,6 +1,6 @@
 // Règles du géomètre : fonctionnement hors connexion.
 // Changer VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = 'rg-2026-12-16i';
+const VERSION = 'rg-2026-12-16j';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.svg'];
 
 self.addEventListener('install', e => {
