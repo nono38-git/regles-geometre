@@ -8352,7 +8352,8 @@ function quizRun(id){
     <p class="qzn">Question ${i+1} / ${qs.length}${q.sf?` · ${esc(q.sf)}`:''} · ✅ ${rep.filter(r=>r&&r.ok).length}</p>
     <div class="qzq nofx">${esc(q.p)}</div>
     <div class="qzo">${opts.map(o=>`<button class="qzb nofx">${esc(o)}</button>`).join('')}</div>
-    <div id="qzx"></div>`;
+    <div id="qzx">${i>0?`<div class="qznav"><button class="qznext qzprev" style="--c:${col}">‹ Précédente</button></div>`:''}</div>`;
+    { const pv0=document.querySelector('.qzprev'); if(pv0) pv0.onclick=()=>{ i--; show(); window.scrollTo(0,0); }; }
     const done=(choix)=>{
       const good=choix===q.ok;
       app.querySelectorAll('.qzb').forEach(x=>{ x.disabled=true; if(x.textContent===q.ok) x.classList.add('ok'); else if(x.textContent===choix) x.classList.add('ko'); });
