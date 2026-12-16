@@ -1415,11 +1415,6 @@ const THEMES = [
   "Abandon (art. 656) : possible seulement sans construction appuyée sur le mur et si le mur ne soutient pas de terres. Courrier recommandé, puis acte sous seing privé ou notarié ; réparer d'abord les dégâts dus à son défaut d'entretien.",
   "Après abandon : plus de frais, mais plus d'appui possible ; la limite recule, le voisin devient seul propriétaire du mur et du sol."]}
 ] },
-{ id:"d_reglementation", nom:"La réglementation", ico:"📜", c:"var(--f4)", sous:"Cadre réglementaire", vide:true, regles:[] },
-{ id:"d_acquisition", nom:"L'acquisition de la propriété immobilière", ico:"🔑", c:"var(--f4)", sous:"Vente, succession, prescription…", vide:true, regles:[] },
-{ id:"d_environnement", nom:"Le droit de l'environnement", ico:"🌳", c:"var(--f4)", sous:"Protection de l'environnement", vide:true, regles:[] },
-{ id:"d_acteurs", nom:"Les acteurs de l'immobilier", ico:"🤝", c:"var(--f4)", sous:"Notaire, agent, promoteur, GE…", vide:true, regles:[] },
-{ id:"d_autorisations", nom:"Les autorisations d'urbanisme", ico:"✅", c:"var(--f4)", sous:"PC, DP, PA, permis de démolir", vide:true, regles:[] },
 { id:"d_biens", nom:"Les biens, les personnes", ico:"👥", c:"var(--f4)", sous:"Biens, personnes, droits réels, régimes matrimoniaux, successions", regles:[
  {t:"Qualifier juridiquement", l:[
   "Qualifier, c'est donner une catégorie juridique à une chose ou à un fait pour lui appliquer un régime juridique (ses règles).",
@@ -1519,8 +1514,6 @@ const THEMES = [
   "Puis −10 % par tranche de 10 ans : moins de 31 ans 80/20 · 41 ans 70/30 · 51 ans 60/40 · 61 ans 50/50 · 71 ans 40/60 · 81 ans 30/70 · 91 ans 20/80.",
   "91 ans et plus : 10 / 90."]}
 ] },
-{ id:"d_documents", nom:"Les documents d'urbanisme", ico:"🗂️", c:"var(--f4)", sous:"PLU, SCoT, carte communale…", vide:true, regles:[] },
-{ id:"d_operations", nom:"Les opérations d'urbanisme", ico:"🏗️", c:"var(--f4)", sous:"ZAC, lotissement, remembrement…", vide:true, regles:[] },
 { id:"d_servitudes", nom:"Les servitudes", ico:"↔️", c:"var(--f4)", sous:"Passage, enclave, plantations, jours et vues, eaux, tour d'échelle", regles:[
  {t:"Définition (art. 637)", l:[
   "Une servitude est « une charge imposée sur un héritage pour l'usage et l'utilité d'un héritage appartenant à un autre propriétaire » : un lien de fonds à fonds.",
@@ -7620,7 +7613,7 @@ const FAMILIES = [
  { id:"foncier", nom:"FONCIER", ico:"🏠", c:"var(--f1)", sous:"Bornage, cadastre, division, DMPC, copropriété, superficies, implantation", themes:["bornage","cadastre","division","dmpc","copro","surfaces","implantation"] },
  { id:"technique", nom:"TECHNIQUE", ico:"🛠️", c:"var(--f2)", sous:"GNSS, mise en station, implantation, nivellement, VRD, modélisation numérique, géoréférencement, trigonométrie, unités, polygonation, drone", themes:["gnss","leica","t_implantation","t_nivellement","vrd","modelisation","georef","t_trigo","t_unites","t_polygo","t_drone","t_drone2"] },
  { id:"math", nom:"MATH", ico:"🧮", c:"var(--f3)", sous:"1ère année : calcul, fonctions, trigo, dérivées · 2ème année : intégrales, courbes paramétrées · bases de données et SQL", themes:["maths","maths2","m_bdd"] },
- { id:"droit", nom:"DROIT", ico:"⚖️", c:"var(--f4)", sous:"Mitoyenneté, servitudes, urbanisme, acteurs, sources du droit…", themes:["d_mitoyennete","d_reglementation","d_acquisition","d_environnement","d_acteurs","d_autorisations","d_biens","d_documents","d_operations","d_servitudes","d_sources","d_terrain"] },
+ { id:"droit", nom:"DROIT", ico:"⚖️", c:"var(--f4)", sous:"Mitoyenneté, biens et personnes, servitudes, sources du droit, faisabilité d'un terrain", themes:["d_mitoyennete","d_biens","d_servitudes","d_sources","d_terrain"] },
  { id:"physique", nom:"PHYSIQUE", ico:"🔬", c:"var(--f5)", sous:"Incertitudes, cinématique, dynamique, énergie, optique géométrique et ondulatoire, GNSS", themes:["p_incert","p_cinematique","p_dynamique","p_energie","p_optgeo","p_ondes","p_gnss"] },
  { id:"orga", nom:"ORGANISATION DU TRAVAIL", ico:"📋", c:"var(--f6)", sous:"Risques du métier, analyse de la situation de travail", themes:["o_principes","o_risques","o_analyse"] },
  { id:"divers", nom:"DIVERS", ico:"🗂️", c:"var(--f7)", sous:"Quiz de révision, documents et cours hors des autres familles", themes:[] }
