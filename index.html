@@ -227,6 +227,8 @@ html.v-phone h1{font-size:1.12rem}
 
 pre.sql{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;line-height:1.45;background:rgba(15,143,122,.10);border-left:3px solid var(--f3);border-radius:0 8px 8px 0;padding:8px 10px;margin:8px 0;white-space:pre-wrap;word-break:break-word;color:var(--txt)}
 code.nofx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(15,143,122,.10);border-radius:4px;padding:1px 4px}
+
+.fgh{margin-top:16px}.fgh small{font-weight:400;opacity:.7}
 </style>
 </head>
 <body>
@@ -7632,9 +7634,45 @@ function formPage(f){
 function family(f){
   backTo=''; back.style.display='block';
   app.innerHTML = `<div class="thead" style="--c:${f.c}"><span class="ico">${f.ico}</span><h2>${f.nom}</h2></div>
-  ${FORMULES[f.id] ? `<div class="theme fmtile" role="button" tabindex="0" style="--c:${f.c}" data-id="formules-${f.id}"><span class="ico">📐</span><b>${FORMULES[f.id]}</b><small>Toutes les formules de la famille, sans exemples</small></div>` : ''}
-  ${f.themes.length ? `<div class="grid">${f.themes.map(id=>tileTheme(THEMES.find(t=>t.id===id))).join('')}</div>` : `<div class="vide">Aucun thème pour l'instant.<br>Envoie tes cours de ${f.nom.toLowerCase()} pour remplir cette famille.</div>`}`;
-  bind(); window.scrollTo(0,0);
+  ${f.themes.length ? `<div class="tsearch" style="--c:${f.c}"><span class="tsico">🔎</span><input id="fq" type="search" placeholder="Rechercher dans ${esc(f.nom)}…" autocomplete="off"><span id="fqn" class="tqn"></span></div><div id="fres"></div>` : ''}
+  <div id="fmain">${FORMULES[f.id] ? `<div class="theme fmtile" role="button" tabindex="0" style="--c:${f.c}" data-id="formules-${f.id}"><span class="ico">📐</span><b>${FORMULES[f.id]}</b><small>Toutes les formules de la famille, sans exemples</small></div>` : ''}
+  ${f.themes.length ? `<div class="grid">${f.themes.map(id=>tileTheme(THEMES.find(t=>t.id===id))).join('')}</div>` : `<div class="vide">Aucun thème pour l'instant.<br>Envoie tes cours de ${f.nom.toLowerCase()} pour remplir cette famille.</div>`}</div>`;
+  bind();
+  const fq=document.getElementById('fq');
+  if(fq){
+    const fres=document.getElementById('fres'), fmain=document.getElementById('fmain'), fqn=document.getElementById('fqn');
+    const strip=h=>{ const d=document.createElement('div'); d.innerHTML=h.replace(/\[\[[^\]]*\]\]/g,' ').replace(/</g,' <'); return d.textContent.replace(/\s+/g,' ').trim(); };
+    const ths=f.themes.map(id=>THEMES.find(t=>t.id===id)).filter(Boolean);
+    let synTxt=null;
+    const getSyn=()=> synTxt || (synTxt=Object.fromEntries(ths.map(th=>{ const y=SYNTHESES.find(y=>y.id===th.id); return [th.id, y? y.ch.map(c=>({t:c.t, x:strip(c.h)})) : []]; })));
+    const snip=(x,q)=>{ const n=norm(x), i=n.indexOf(q); if(i<0) return ''; const a=Math.max(0,i-70), b=Math.min(x.length,i+q.length+90);
+      return (a>0?'… ':'')+hl(x.slice(a,b),q)+(b<x.length?' …':''); };
+    let tmr=null;
+    const run=()=>{
+      const q=norm(fq.value.trim());
+      if(q.length<2){ fres.innerHTML=''; fmain.style.display=''; fqn.textContent=''; return; }
+      const S=getSyn(); let n=0, out='';
+      ths.forEach(th=>{
+        const fr=th.regles.filter(r=>norm([r.t,...r.l,r.k||'',r.s||''].join(' ')).includes(q));
+        const fp=(th.plus||[]).filter(r=>norm([r.t,...r.x,...(r.img||[]).map(i=>i.cap)].join(' ')).includes(q));
+        const fs=S[th.id].map((c,i)=>({c,i})).filter(o=>norm(o.c.t+' '+o.c.x).includes(q));
+        const k=fr.length+fp.length+fs.length; if(!k) return; n+=k;
+        out += `<h3 class="plus-h fgh" style="--c:${th.c}">${th.ico} ${esc(th.nom)} <small>(${k})</small></h3>`
+          + fr.map(r=>card(th,r,q,false,false)).join('')
+          + fs.map(o=>`<button class="tsr" style="--c:${th.c}" data-th="${th.id}" data-i="${o.i}"><b>📖 ${hl(o.c.t,q)}</b><small>${snip(o.c.x,q)||''}</small></button>`).join('')
+          + fp.map(r=>cardPlus(th,r,q,false,false)).join('');
+      });
+      fqn.textContent = n ? n+' résultat'+(n>1?'s':'') : 'aucun résultat';
+      fmain.style.display='none';
+      fres.innerHTML = n ? out : `<div class="vide">Aucun résultat pour « ${esc(fq.value.trim())} » dans ${esc(f.nom)}.</div>`;
+      fres.querySelectorAll('.tsr').forEach(b=>b.onclick=()=>{ rememberSearch(); window._synGo={i:+b.dataset.i, q}; location.hash='synthese-'+b.dataset.th; });
+    };
+    fq.oninput=()=>{ SQ[f.id]={v:fq.value,y:0}; clearTimeout(tmr); tmr=setTimeout(run,200); };
+    clrBtn(fq);
+    const sv=SQ[f.id];
+    if(sv&&sv.v){ fq.value=sv.v; fq.dispatchEvent(new Event('input')); clearTimeout(tmr); run(); window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,sv.y||0),30); return; }
+  }
+  window.scrollTo(0,0);
 }
 const app = document.getElementById('app');
 const back = document.getElementById('back');
