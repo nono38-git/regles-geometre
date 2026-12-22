@@ -4525,7 +4525,7 @@ const SYNTHESES = [
  ]},
 { id:"t_nivellement", nom:"Nivellement", ico:"📏", c:"var(--f2)",
   sous:"Cours argumenté : principe, matériel, rayonnement, cheminement, tolérances, contrôle du niveau, point nodal, indirect, repères et maillage IGN",
-  sources:["COURS_NIVELLEMENT.pdf", "Nivellement.pdf", "Nivellement_direct.pdf", "Nivellement_indirect.pdf", "Contrôle_COL_NIVEAU.pdf", "contrôle_niveau.pdf", "TP_nivellement_JUIN_26.pdf", "Repères_de_nivellement_IGN.html (pages web geodesie.ign.fr)"],
+  sources:["COURS_NIVELLEMENT.pdf", "Nivellement.pdf", "Nivellement_direct.pdf", "Nivellement_indirect.pdf", "Contrôle_COL_NIVEAU.pdf", "contrôle_niveau.pdf", "TP_nivellement_JUIN_26.pdf", "Repères_de_nivellement_IGN.html (pages web geodesie.ign.fr)", "Cours_Repères_IGN_synthèse.html (cours de synthèse généré par Claude, chapitre 10 de la synthèse)"],
   figs:{
    niv_carnet:"Exemple de carnet rempli : TP de juin 2026 (repère 9500 → repère 9012). Toucher pour agrandir."
   },
@@ -8046,6 +8046,7 @@ const SYNTHESES = [
 ];
 
 const DOCDATES = {
+"Cours_Repères_IGN_synthèse.html": "20/12/2026",
 "aipr1_merged.pdf": "22/12/2026",
 "Repères_de_nivellement_IGN.html": "20/12/2026",
 "cours_oscillation_mecanique.pdf": "18/12/2026",
@@ -8092,7 +8093,7 @@ const SOURCES = {"m_bdd": ["Cours_BDD-SQL.pdf", "memento_SQL.pdf"],
  "t_unites": ["C.U.D_VP.pdf"],
  "t_trigo": ["COURS_ELEVE_v2024.pdf", "Cours_eleves_BTS_.pdf", "triangles_quelconques_VE.pdf", "TRIANGLES_QUELCONQUES_VP.pdf", "triangles_rectangles_VP.pdf", "recap_formule.pdf"],
  "georef": ["241024-D4V-module_6-GEOLOCALISATION-VVFr.pdf", "Différents_types_de_coordonnées.pdf", "Les_surfaces_de_référence_et_projections.pdf", "Le_RGF_93.pdf", "Les_différentes_orientations.pdf", "Les_échelles.pdf", "Formats_de_papier.pdf", "Réduction_des_longueurs.pdf", "Légende_carte_IGN.pdf"],
- "t_nivellement": ["COURS_NIVELLEMENT.pdf", "Nivellement.pdf", "Nivellement_direct.pdf", "Nivellement_indirect.pdf", "Contrôle_COL_NIVEAU.pdf", "contrôle_niveau.pdf", "TP_nivellement_JUIN_26.pdf", "Repères_de_nivellement_IGN.html (pages web geodesie.ign.fr)"],
+ "t_nivellement": ["COURS_NIVELLEMENT.pdf", "Nivellement.pdf", "Nivellement_direct.pdf", "Nivellement_indirect.pdf", "Contrôle_COL_NIVEAU.pdf", "contrôle_niveau.pdf", "TP_nivellement_JUIN_26.pdf", "Repères_de_nivellement_IGN.html (pages web geodesie.ign.fr)", "Cours_Repères_IGN_synthèse.html (cours de synthèse généré par Claude, chapitre 10 de la synthèse)"],
  "t_implantation": ["Catégories_de_précision.doc", "Règles_de_l'art_implantation_GE.pdf", "fiche_implantation_phasage_méthodique.pdf", "aqc_prévenir_les_erreurs_d'implantation.pdf", "1_leçon_implantation.pdf", "protocole_implantation_juin_2025.pdf", "Cours_Méthodes_de_guidage_en_implantation.docx"],
  "p_cinematique": ["Cours_A1.1_cinématique_du_point.pdf", "cours_PHYSiQUE_Cinémique.pdf"],
 "p_dynamique": ["COURS_Dynamique_et_Statique.pdf"], "p_oscill": ["cours_oscillation_mecanique.pdf"],
@@ -8354,11 +8355,12 @@ function bind(){
     const sb=e.target.closest('.srcb[data-src]'); if(sb){ e.stopPropagation(); showSources(sb.dataset.src); return; }
     location.hash = b.dataset.id; });
 }
+const SRCGO={"Cours_Repères_IGN_synthèse.html":{th:'t_nivellement',i:9}};
 function showSources(id){
   const th=THEMES.find(t=>t.id===id), L=(SOURCES[id]||[]).concat(docsFor(id).map(d=>(d.nom||'document')+' (ajouté depuis l\'appli)'));
   const box=document.getElementById('srcm');
   box.querySelector('.srcm-in').innerHTML=`<h3 style="color:${th.c}">${th.ico} ${th.nom} : ${L.length} source${L.length>1?'s':''}</h3>
-   ${L.length?'':'<p class="vide" style="margin:0">Aucune source pour l\'instant.</p>'}<ul>${L.map(f=>`<li>${/\.mp4/.test(f)?'🎬':/\.m4a/.test(f)?'🎧':'📄'} ${esc(f)}</li>`).join('')}</ul>
+   ${L.length?'':'<p class="vide" style="margin:0">Aucune source pour l\'instant.</p>'}<ul>${L.map(f=>{ const g=Object.keys(SRCGO).find(k=>f.startsWith(k)); return g?`<li><a href="#" class="srcgo" data-k="${esc(g)}" style="color:${th.c};font-weight:600">🧭 ${esc(f)} ›</a></li>`:`<li>${/\.mp4/.test(f)?'🎬':/\.m4a/.test(f)?'🎧':'📄'} ${esc(f)}</li>`; }).join('')}</ul>
    <button class="srcm-ok">Fermer</button>`;
   box.classList.add('on');
 }
@@ -9002,6 +9004,7 @@ route();
     const im=e.target.closest('.fig img'); if(im){ lbi.src=im.src; lb.classList.add('on'); return; }
     const sm=document.getElementById('srcm');
     if(e.target===sm||e.target.classList.contains('srcm-ok')){ sm.classList.remove('on'); return; }
+    const sg=e.target.closest&&e.target.closest('.srcgo'); if(sg){ e.preventDefault(); const g=SRCGO[sg.dataset.k]; sm.classList.remove('on'); window._synGo={i:g.i,q:''}; location.hash='synthese-'+g.th; return; }
     if(e.target.id==='lbx'||e.target===lb){ lb.classList.remove('on'); lbi.src=''; }
   });
 })();
