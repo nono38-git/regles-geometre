@@ -263,6 +263,9 @@ code.nofx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
 .qzov-h span{color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qzov-x{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:10px;padding:7px 10px;font:inherit;font-size:.85em;cursor:pointer}
 .qzov-b{max-width:900px;margin:0 auto;padding:10px 14px 30px}
+.aq{border-top:1px solid var(--line);padding:6px 0}.aq-p{color:#1b7f37}.aq-r{color:#1c62c4}.aq-k{color:#d12f2f}
+html.t-night .aq-p{color:#63d283}html.t-night .aq-r{color:#7ab6ff}html.t-night .aq-k{color:#ff8080}
+@media (prefers-color-scheme:dark){html:not(.t-day) .aq-p{color:#63d283}html:not(.t-day) .aq-r{color:#7ab6ff}html:not(.t-day) .aq-k{color:#ff8080}}
 </style>
 </head>
 <body>
@@ -5631,7 +5634,29 @@ const SYNTHESES = [
   <li>Tout le personnel qui terrasse ou approche un réseau aérien doit avoir une AIPR.</li></ul>
   <h4>Travaux sans tranchée</h4>
   <p>La position des réseaux existants doit être connue avec précision avant un forage dirigé, un fonçage ou une fusée. La trajectoire d'une fusée se surveille sur tout le parcours.</p>`},
- {t:"7. Lexique des sigles", h:`
+ {t:"7. Quiz d'entraînement", h:`
+  <p>Vingt mises en situation, une seule bonne réponse chacune. Propositions en <b class="aq-p">vert</b>, réponse expliquée en <b class="aq-r">bleu</b>. <b class="aq-k">(P)</b> signale un thème prioritaire.</p>
+  <div class="aq nofx"><p><b>1. <span class=aq-k>(P)</span></b> Une commune refait une rue. Elle a confié l'étude à un maître d'œuvre et choisira l'entreprise plus tard. Qui est responsable de la DT ?</p><p class="aq-p">A. La future entreprise<br>B. Le responsable de projet<br>C. L'exploitant du gaz</p><p class="aq-r"><b>Réponse B.</b> La DT se fait pendant l'étude, avant le choix de l'entreprise. L'entreprise enverra ensuite sa propre DICT.</p></div>
+  <div class="aq nofx"><p><b>2. <span class=aq-k>(P)</span></b> Tu envoies une DICT en ligne un lundi. Sous combien de jours, hors jours fériés, l'exploitant doit-il répondre ?</p><p class="aq-p">A. 7 jours<br>B. 9 jours<br>C. 15 jours</p><p class="aq-r"><b>Réponse A.</b> 7 jours pour une DICT dématérialisée. Les 9 jours valent pour une DICT papier ou une DT en ligne, les 15 jours pour une DT papier.</p></div>
+  <div class="aq nofx"><p><b>3. <span class=aq-k>(P)</span></b> L'exploitant de l'éclairage public n'a répondu ni à la DICT ni à la relance. Le chef de chantier veut démarrer. Que réponds-tu ?</p><p class="aq-p">A. Oui, 2 jours après la relance<br>B. Oui, si le marché a des clauses<br>C. Non, il faut sa réponse</p><p class="aq-r"><b>Réponse C.</b> L'éclairage public est sensible pour la sécurité. Les clauses du marché n'y changent rien : sans réponse, on ne démarre pas.</p></div>
+  <div class="aq nofx"><p><b>4.</b> Même situation, mais avec l'exploitant du réseau téléphonique. Le marché prévoit des clauses techniques et financières.</p><p class="aq-p">A. On attend sa réponse<br>B. On peut démarrer 2 jours ouvrés après réception de la relance<br>C. On refait une DT</p><p class="aq-r"><b>Réponse B.</b> Les télécoms sont non sensibles. Le démarrage est possible après la relance restée sans réponse, à condition que le marché ait prévu les clauses.</p></div>
+  <div class="aq nofx"><p><b>5. <span class=aq-k>(P)</span></b> Le marquage vert indique 0,65 m. À quoi correspond cette cote ?</p><p class="aq-p">A. Au dessus du fourreau<br>B. À l'axe du réseau<br>C. Au fond de fouille</p><p class="aq-r"><b>Réponse A.</b> La cote donne la génératrice supérieure, donc le premier point que le godet toucherait.</p></div>
+  <div class="aq nofx"><p><b>6. <span class=aq-k>(P)</span></b> Un câble flexible en classe A figure à 0,70 m sur le plan. À quelle profondeur minimale peut-il se trouver ?</p><p class="aq-p">A. 0,50 m<br>B. 0,30 m<br>C. 0,20 m</p><p class="aq-r"><b>Réponse C.</b> En classe A, un flexible a 0,50 m d'incertitude, en profondeur aussi : 0,70 − 0,50 = 0,20 m.</p></div>
+  <div class="aq nofx"><p><b>7. <span class=aq-k>(P)</span></b> Conduite rigide de 400 mm, classe A, pelle précise à 0,15 m. À partir de quelle distance du marquage terrasses-tu sans précaution particulière ?</p><p class="aq-p">A. 0,40 m<br>B. 0,55 m<br>C. 0,75 m</p><p class="aq-r"><b>Réponse C.</b> 0,40 (incertitude) + 0,20 (rayon) + 0,15 (outil) = 0,75 m. L'erreur classique est d'oublier le rayon.</p></div>
+  <div class="aq nofx"><p><b>8.</b> L'exploitant classe son réseau électrique principal en B. Quelle est l'incertitude maximale ?</p><p class="aq-p">A. 0,50 m<br>B. 1 m<br>C. 1,5 m</p><p class="aq-r"><b>Réponse C.</b> 1,5 m pour un réseau principal. La limite de 1 m concerne les branchements.</p></div>
+  <div class="aq nofx"><p><b>9. <span class=aq-k>(P)</span></b> En ville, un réseau de gaz est en classe C sur un chantier important. Le récépissé de DT demande des IC. Qui les commande ?</p><p class="aq-p">A. Le responsable de projet<br>B. L'entreprise de travaux<br>C. L'exploitant</p><p class="aq-r"><b>Réponse A.</b> Le responsable de projet les commande à un prestataire certifié.</p></div>
+  <div class="aq nofx"><p><b>10.</b> Et qui paie finalement ces IC ?</p><p class="aq-p">A. Le responsable de projet<br>B. L'exploitant<br>C. L'entreprise</p><p class="aq-r"><b>Réponse B.</b> L'exploitant paie, car il n'a pas pu fournir la classe A. Le responsable de projet ne paie que les opérations de localisation (OL).</p></div>
+  <div class="aq nofx"><p><b>11.</b> L'exploitant n'a fourni aucun plan avec son récépissé de DICT. Qui réalise le marquage-piquetage ?</p><p class="aq-p">A. L'exploitant, à ses frais<br>B. L'entreprise, à ses frais<br>C. Le géomètre du projet</p><p class="aq-r"><b>Réponse A.</b> Sans plan, l'exploitant organise une réunion sur site et marque lui-même. Avec un plan, le marquage revient au responsable de projet.</p></div>
+  <div class="aq nofx"><p><b>12.</b> Une zone est entourée de rose sur la chaussée. Qu'en conclus-tu ?</p><p class="aq-p">A. Un câble électrique<br>B. Plusieurs réseaux proches<br>C. Une conduite chimique</p><p class="aq-r"><b>Réponse B.</b> Le rose signale une zone multiréseaux. L'électricité est en rouge : c'est la confusion à éviter.</p></div>
+  <div class="aq nofx"><p><b>13. <span class=aq-k>(P)</span></b> Un coffret de gaz est visible en façade, mais aucun branchement n'est cartographié. Quelle précaution prends-tu ?</p><p class="aq-p">A. Aucune, il n'est pas au plan<br>B. 0,40 m autour du coffret<br>C. 1 m de part et d'autre du tracé supposé</p><p class="aq-r"><b>Réponse C.</b> Le coffret prouve qu'un branchement existe. On le suppose perpendiculaire à la conduite principale, avec 1 m de chaque côté.</p></div>
+  <div class="aq nofx"><p><b>14. <span class=aq-k>(P)</span></b> Une pelle doit travailler près d'une ligne aérienne à fils nus. Personne ne connaît sa tension.</p><p class="aq-p">A. Plus de 3 m<br>B. Plus de 5 m<br>C. Plus de 0,50 m</p><p class="aq-r"><b>Réponse B.</b> Sans information, on prend la distance la plus sûre, celle des lignes de plus de 50 000 V.</p></div>
+  <div class="aq nofx"><p><b>15. <span class=aq-k>(P)</span></b> Le godet a légèrement rayé une conduite de gaz, sans fuite. Que fais-tu ?</p><p class="aq-p">A. Tu remblaies et le notes au rapport<br>B. Tu arrêtes la zone et préviens l'exploitant et le responsable de projet<br>C. Tu répares le revêtement</p><p class="aq-r"><b>Réponse B.</b> Une rayure fragilise la conduite et la fuite peut survenir plus tard. Remblayer cacherait le danger.</p></div>
+  <div class="aq nofx"><p><b>16.</b> Une conduite de gaz fuit. Qui appelles-tu, dans l'ordre ?</p><p class="aq-p">A. Exploitant, pompiers, maître d'ouvrage<br>B. Maître d'ouvrage, exploitant, pompiers<br>C. Pompiers, exploitant, responsable de projet</p><p class="aq-r"><b>Réponse C.</b> Les pompiers d'abord : ils préviennent aussi l'exploitant. Le responsable de projet vient en dernier.</p></div>
+  <div class="aq nofx"><p><b>17.</b> Le bras d'une nacelle touche une ligne et l'opérateur ne peut pas se dégager. Que lui dis-tu ?</p><p class="aq-p">A. Couper le moteur, rester dedans, attendre les secours<br>B. Descendre vite<br>C. Sauter pieds joints</p><p class="aq-r"><b>Réponse A.</b> Un pied au sol peut fermer le circuit vers la terre. Dans la nacelle, il reste protégé tant qu'il ne descend pas.</p></div>
+  <div class="aq nofx"><p><b>18. <span class=aq-k>(P)</span></b> En creusant, on trouve un réseau sans marquage qui gêne les travaux.</p><p class="aq-p">A. On le contourne prudemment<br>B. On arrête et on alerte le responsable de projet<br>C. On continue à la main</p><p class="aq-r"><b>Réponse B.</b> L'arrêt est immédiat. La reprise dépend d'une décision écrite du responsable de projet.</p></div>
+  <div class="aq nofx"><p><b>19.</b> Une canalisation d'eau casse et prive un quartier de service. L'intervention est immédiate. Quelle formalité ?</p><p class="aq-p">A. Une DT-DICT conjointe<br>B. Aucune<br>C. Le guichet unique, puis un ATU qui peut partir après les travaux</p><p class="aq-r"><b>Réponse C.</b> Rétablir un service public est une urgence reconnue. La consultation du guichet unique reste obligatoire.</p></div>
+  <div class="aq nofx"><p><b>20.</b> Tu dois dégager une conduite sous un trottoir en enrobé, sans connaître sa profondeur.</p><p class="aq-p">A. Marteau-piqueur jusqu'à la conduite<br>B. Marteau-piqueur pour l'enrobé, puis aspiratrice<br>C. Trancheuse</p><p class="aq-r"><b>Réponse B.</b> L'engin est permis pour la couche dure seulement. En dessous, seule une technique douce convient.</p></div>`},
+ {t:"8. Lexique des sigles", h:`
   <table><tr><th>Sigle</th><th>Sens</th></tr>
   <tr><td>ATU</td><td>Avis de travaux urgents</td></tr>
   <tr><td>BT, HTA, HTB</td><td>Basse tension ; haute tension A (jusqu'à 50 000 V) ; haute tension B (au-delà)</td></tr>
@@ -5643,7 +5668,7 @@ const SYNTHESES = [
   <tr><td>IC, ML, OL</td><td>Investigations complémentaires, mesures de localisation, opérations de localisation</td></tr>
   <tr><td>TBT</td><td>Très basse tension (jusqu'à 50 V en alternatif, 120 V en continu)</td></tr>
   <tr><td>TMD</td><td>Transport de matières dangereuses</td></tr></table>`},
- {t:"8. À savoir justifier", h:`
+ {t:"9. À savoir justifier", h:`
   <ul class="retenir"><li>DT : responsable de projet ; DICT : exécutant.</li><li>DT 9 ou 15 jours ; DICT 7 ou 9 jours ; validité 3 mois.</li><li>Réseau sensible sans réponse : on ne démarre pas.</li><li>IC : commandées par le responsable de projet, payées par l'exploitant.</li><li>Marquage : emprise + 2 m, cote de la génératrice supérieure.</li><li>Distance : incertitude, outil et rayon s'additionnent.</li><li>Lignes : 3 m, 5 m, 0,50 m ; tension inconnue, 5 m.</li><li>Réseau imprévu : arrêt, alerte, décision écrite.</li><li>4A : arrêter, alerter, aménager, accueillir.</li></ul>`}
  ]},
 { id:"vrd", nom:"VRD", ico:"🚧", c:"var(--f2)",
@@ -8250,7 +8275,7 @@ function synChapter(id, q, title){
   const words=[...new Set(norm(title||'').split(/[^a-z0-9]+/).filter(w=>w.length>=4))];
   let best=-1, bs=-1;
   _synTxtCache[id].forEach((c,i)=>{
-    if(/savoir justifier/.test(c.t)) return;
+    if(/savoir justifier|quiz d'entrainement/.test(c.t)) return;
     let sc=0;
     if(q){ const n=c.x.split(q).length-1; if(n) sc+=100+Math.min(n,10)*3; if(c.t.includes(q)) sc+=60; }
     words.forEach(w=>{ if(c.t.includes(w)) sc+=8; else if(c.x.includes(w)) sc+=2; });
