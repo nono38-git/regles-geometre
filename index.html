@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="Règles géomètre">
 
 <style>
-:root{--bg:#d6e2ee; --card:#fff; --txt:#14212e; --muted:#56677a; --line:#b6c7d8; --title:#0b4f8a; --fx:#c62828; --blue:#0b4f8a; --orange:#e07b00; --key:#fff4ea; --f1:#0b4f8a; --f2:#e07b00; --f3:#0f8f7a; --f4:#6c4bb0; --f5:#c0392b; --f6:#5f7286; --f7:#8a5a2b;}
-@media (prefers-color-scheme: dark){:root:not(.t-day){--bg:#0d1520; --card:#16212f; --txt:#e2ebf4; --muted:#93a5b8; --line:#2a3a4d; --title:#ffb347; --fx:#ff8080; --blue:#5aa2ec; --orange:#ffb347; --key:#2b2117; --f1:#5aa2ec; --f2:#ffb347; --f3:#43c9b0; --f4:#a98bf0; --f5:#f07a6e; --f6:#9fb2c6; --f7:#d9a878;}}
-:root.t-night{--bg:#0d1520; --card:#16212f; --txt:#e2ebf4; --muted:#93a5b8; --line:#2a3a4d; --title:#ffb347; --fx:#ff8080; --blue:#5aa2ec; --orange:#ffb347; --key:#2b2117; --f1:#5aa2ec; --f2:#ffb347; --f3:#43c9b0; --f4:#a98bf0; --f5:#f07a6e; --f6:#9fb2c6; --f7:#d9a878;}
+:root{--bg:#d6e2ee; --card:#fff; --txt:#14212e; --muted:#56677a; --line:#b6c7d8; --title:#0b4f8a; --fx:#c62828; --blue:#0b4f8a; --orange:#e07b00; --key:#fff4ea; --f1:#0b4f8a; --f2:#e07b00; --f3:#0f8f7a; --f4:#6c4bb0; --f5:#c0392b; --f6:#5f7286; --f7:#8a5a2b; --f8:#b0357f;}
+@media (prefers-color-scheme: dark){:root:not(.t-day){--bg:#0d1520; --card:#16212f; --txt:#e2ebf4; --muted:#93a5b8; --line:#2a3a4d; --title:#ffb347; --fx:#ff8080; --blue:#5aa2ec; --orange:#ffb347; --key:#2b2117; --f1:#5aa2ec; --f2:#ffb347; --f3:#43c9b0; --f4:#a98bf0; --f5:#f07a6e; --f6:#9fb2c6; --f7:#d9a878; --f8:#ee8cc0;}}
+:root.t-night{--bg:#0d1520; --card:#16212f; --txt:#e2ebf4; --muted:#93a5b8; --line:#2a3a4d; --title:#ffb347; --fx:#ff8080; --blue:#5aa2ec; --orange:#ffb347; --key:#2b2117; --f1:#5aa2ec; --f2:#ffb347; --f3:#43c9b0; --f4:#a98bf0; --f5:#f07a6e; --f6:#9fb2c6; --f7:#d9a878; --f8:#ee8cc0;}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -8159,9 +8159,12 @@ const FAMILIES = [
  { id:"droit", nom:"DROIT", ico:"⚖️", c:"var(--f4)", sous:"Mitoyenneté, biens et personnes, servitudes, sources du droit, faisabilité d'un terrain", themes:["d_mitoyennete","d_biens","d_servitudes","d_sources","d_terrain"] },
  { id:"physique", nom:"PHYSIQUE", ico:"🔬", c:"var(--f5)", sous:"Incertitudes, cinématique, dynamique, oscillations, énergie, optique géométrique et ondulatoire, GNSS", themes:["p_incert","p_cinematique","p_dynamique","p_oscill","p_energie","p_optgeo","p_ondes","p_gnss"] },
  { id:"orga", nom:"ORGANISATION DU TRAVAIL", ico:"📋", c:"var(--f6)", sous:"Risques du métier, analyse de la situation de travail", themes:["o_principes","o_risques","o_analyse"] },
+ { id:"notes", nom:"NOTES TRAVAIL", ico:"📝", c:"var(--f8)", sous:"Notes personnelles de travail", themes:[] },
  { id:"divers", nom:"QUIZZ", ico:"🎯", c:"var(--f7)", sous:"Quiz de révision de toutes les familles : au moins 20 questions par sous-famille, correction et bilan", themes:[] }
 ];
 const famOf = id => FAMILIES.find(f=>f.themes.includes(id));
+/* NOTES TRAVAIL : notes insérées telles quelles, jamais de synthèse ni de quiz */
+const isNote = id => (famOf(id)||{}).id==='notes';
 const FOLDERS = [
  { id:"modelisation", nom:"Modélisation numérique", ico:"🧊", c:"var(--f2)", sous:"Divers (AutoCAD, Covadis) · MNT · Nuage de points", themes:["mod_divers","mod_mnt","mod_nuage"] },
  { id:"vrd_dossier", nom:"VRD", ico:"🚧", c:"var(--f2)", sous:"VRD (projet, chaussée, réseaux, fondations) · AIPR", themes:["vrd","vrd_aipr"] }
@@ -8210,7 +8213,7 @@ function family(f){
   app.innerHTML = `<div class="thead" style="--c:${f.c}"><span class="ico">${f.ico}</span><h2>${f.nom}</h2></div>
   ${f.themes.length ? `<div class="tsearch" style="--c:${f.c}"><span class="tsico">🔎</span><input id="fq" type="search" placeholder="Rechercher dans ${esc(f.nom)}…" autocomplete="off"><span id="fqn" class="tqn"></span></div><div id="fres"></div>` : ''}
   <div id="fmain">${f.id==='divers' ? `<p class="help">Choisis une famille : au moins 20 questions par sous-famille, réponse en vert ou rouge, bilan des erreurs expliquées. Chaque famille a aussi son quiz mélangé.</p><div class="grid">${FAMILIES.filter(F=>QUIZ.some(z=>z.fam===F.id)).map(F=>{ const zs=QUIZ.filter(z=>z.fam===F.id), n=zs.reduce((a,z)=>a+z.q.length,0); return `<div class="theme" role="button" tabindex="0" style="--c:${F.c}" data-id="quizf-${F.id}"><span class="ico">${F.ico}</span><b>${esc(F.nom)}</b><small>${zs.length} sous-famille${zs.length>1?'s':''} · ${n} questions</small></div>`; }).join('')}</div>` : ''}${FORMULES[f.id] ? `<div class="theme fmtile" role="button" tabindex="0" style="--c:${f.c}" data-id="formules-${f.id}"><span class="ico">📐</span><b>${FORMULES[f.id]}</b><small>Toutes les formules de la famille, sans exemples</small></div>` : ''}
-  ${f.themes.length ? `<div class="grid">${tilesOf(f.themes)}</div>` : f.id==='divers' ? '' : `<div class="vide">Aucun thème pour l'instant.<br>Envoie tes cours de ${f.nom.toLowerCase()} pour remplir cette famille.</div>`}</div>`;
+  ${f.themes.length ? `<div class="grid">${tilesOf(f.themes)}</div>` : f.id==='divers' ? '' : `<div class="vide">Aucun thème pour l'instant.<br>${f.id==='notes' ? 'Envoie tes notes à Claude, ou classe-les ici avec « Ajouter un document » sur l\'accueil.' : `Envoie tes cours de ${f.nom.toLowerCase()} pour remplir cette famille.`}</div>`}</div>`;
   bind();
   const fq=document.getElementById('fq');
   if(fq){
@@ -8318,7 +8321,7 @@ function home(){
   <div id="res"><div class="fams">${FAMILIES.map(f=>{ const ns=f.themes.reduce((a,id)=>a+(SOURCES[id]||[]).length+docsFor(id).length,0);
     return `<div class="theme fam" role="button" tabindex="0" style="--c:${f.c}" data-id="${f.id}">
     <span class="ico">${f.ico}</span><b>${f.nom}</b><small>${f.sous}</small>
-    <span class="famn">${f.themes.length ? `${f.themes.length} thème${f.themes.length>1?'s':''} · ${ns} source${ns>1?'s':''}` : f.id==='divers' ? `${QUIZ.length} quiz · ${QUIZ.reduce((a,z)=>a+z.q.length,0)} questions` : 'À compléter : envoie-moi tes cours'}</span></div>`; }).join('')}</div></div>`;
+    <span class="famn">${f.themes.length ? `${f.themes.length} thème${f.themes.length>1?'s':''} · ${ns} source${ns>1?'s':''}` : f.id==='divers' ? `${QUIZ.length} quiz · ${QUIZ.reduce((a,z)=>a+z.q.length,0)} questions` : f.id==='notes' ? 'À compléter : envoie-moi tes notes' : 'À compléter : envoie-moi tes cours'}</span></div>`; }).join('')}</div></div>`;
   const res = document.getElementById('res'), grid = res.innerHTML;
   const sel = new Set(FAMILIES.map(f=>f.id)), qi = document.getElementById('q'), ff = document.getElementById('ff'), ffall = document.getElementById('ffall');
   const majFF = ()=>{ ff.querySelectorAll('.ffc').forEach(b=>{ const on=sel.has(b.dataset.f); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
@@ -8372,7 +8375,7 @@ function theme(th){
    <div id="tmain">
    <div class="chips wrap">${SYNTHESES.find(y=>y.id===th.id)?`<button class="chip pl" style="--c:${th.c}" data-syn="1">📖 Synthèse</button>`:''}${th.plus?`<button class="chip pl" style="--c:${th.c}" data-plus="1">📚 Plus loin</button>`:''}${th.regles.map((r,i)=>`<button class="chip" data-i="${i}">${r.t}</button>`).join('')}</div>
    ${docsSection(th)}
-   ${th.vide ? `<div class="vide">Pas encore de contenu.<br>Envoie les cours de ce thème à Claude pour ajouter les règles et la synthèse.</div>` : ''}
+   ${th.vide && !(isNote(th.id)&&docsFor(th.id).length) ? `<div class="vide">Pas encore de contenu.<br>${isNote(th.id)?'Envoie tes notes à Claude pour les insérer ici.':'Envoie les cours de ce thème à Claude pour ajouter les règles et la synthèse.'}</div>` : ''}
    ${th.regles.map((r,i)=>card(th,r,'',i===0,false)).join('')}
    ${SYNTHESES.find(y=>y.id===th.id) ? `<h3 class="plus-h" id="syn" style="--c:${th.c}">📖 Synthèse de cours</h3>
    <p class="plus-intro">Le cours complet résumé, chapitre par chapitre, avec les schémas et captures d'écran.</p>
@@ -8725,9 +8728,9 @@ const docsFor = id => Store.docs.filter(d=>{const t=themeIdOf(d);return (MERGED_
 function docsSection(th){
   const L = docsFor(th.id); if(!L.length) return '';
   return `<h3 class="plus-h" style="--c:${th.c}">📥 Documents ajoutés (${L.length})</h3>
-  <p class="plus-intro">Classés depuis l'appli, pas encore intégrés aux règles et à la synthèse. Demande à Claude de les intégrer.</p>
+  <p class="plus-intro">${isNote(th.id) ? 'Notes classées telles quelles.' : 'Classés depuis l\'appli, pas encore intégrés aux règles et à la synthèse. Demande à Claude de les intégrer.'}</p>
   ${L.map(d=>{ const u=Store.urlOf(d); return `<div class="docrow"><div class="doci">${/pdf/.test(d.type)?'📄':/image/.test(d.type)?'🖼️':/video/.test(d.type)?'🎬':/audio/.test(d.type)?'🎧':'📎'}</div>
-    <div class="docm"><b>${esc(d.nom||'document')}</b><small>${(d.date||'').slice(0,10)} · ${Math.max(1,Math.round((d.taille||0)/1024))} Ko · ${esc(d.statut||'')}${d.note2?' · '+esc(d.note2):''}${d.note?' · '+esc(d.note):''}</small></div>
+    <div class="docm"><b>${esc(d.nom||'document')}</b><small>${(d.date||'').slice(0,10)} · ${Math.max(1,Math.round((d.taille||0)/1024))} Ko · ${isNote(th.id)?'note':esc(d.statut||'')}${d.note2?' · '+esc(d.note2):''}${d.note?' · '+esc(d.note):''}</small></div>
     <div class="doca">${u?`<a class="docb" href="${u}" target="_blank" rel="noopener">Ouvrir</a>`:''}<button class="docb del" data-del="${esc(d._id)}">✕</button></div></div>`; }).join('')}`;
 }
 function bindDocs(){
@@ -8779,7 +8782,7 @@ function ctlRows(){
     const L=[];
     (SOURCES[id]||[]).forEach(d=>{ let nom=d, rem=''; const k=d.indexOf(' ('); if(k>0){ nom=d.slice(0,k); rem=d.slice(k+2).replace(/\)$/,''); }
       L.push({nom, type:(nom.split('.').pop()||'').toUpperCase(), statut:'Intégré', rem, date:DOCDATES[d]||DOCDATES[nom]||''}); });
-    docsFor(id).forEach(d=>L.push({nom:d.nom||'document', type:((d.nom||'').split('.').pop()||'').toUpperCase(), statut:'À intégrer', rem:'Ajouté depuis l\'appli'+(d.note?' · '+d.note:''), date:(d.date||'').slice(0,10).split('-').reverse().join('/')}));
+    docsFor(id).forEach(d=>L.push({nom:d.nom||'document', type:((d.nom||'').split('.').pop()||'').toUpperCase(), statut:isNote(id)?'Intégré':'À intégrer', rem:'Ajouté depuis l\'appli'+(d.note?' · '+d.note:''), date:(d.date||'').slice(0,10).split('-').reverse().join('/')}));
     R.push({fam:f, sf, docs:L});
   }));
   return R;
