@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b4f8a">
-<title>Règles du géomètre</title>
+<title>GéoMémo</title>
 <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d35400">
-<meta name="apple-mobile-web-app-title" content="Règles géomètre">
+<meta name="apple-mobile-web-app-title" content="GéoMémo">
 
 <style>
 :root{--bg:#d6e2ee; --card:#fff; --txt:#14212e; --muted:#56677a; --line:#b6c7d8; --title:#0b4f8a; --fx:#c62828; --blue:#0b4f8a; --orange:#e07b00; --key:#fff4ea; --f1:#0b4f8a; --f2:#e07b00; --f3:#0f8f7a; --f4:#6c4bb0; --f5:#c0392b; --f6:#5f7286; --f7:#8a5a2b; --f8:#b0357f;}
@@ -271,7 +271,7 @@ html.t-night .aq-p{color:#63d283}html.t-night .aq-r{color:#7ab6ff}html.t-night .
 </style>
 </head>
 <body>
-<header><div class="top"><button id="back" aria-label="Retour">← Retour</button><img class="hlogo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20140%20140%22%3E%3Crect%20width%3D%22140%22%20height%3D%22140%22%20rx%3D%2230%22%20fill%3D%22%23d35400%22/%3E%3Cpath%20d%3D%22M30%20112%20L30%2032%20L110%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2096%20h16%20v16%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2244%22%20r%3D%2216%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2244%22%20r%3D%227%22%20fill%3D%22%23d35400%22/%3E%3Cpath%20d%3D%22M76%2030%20a26%2026%200%200%201%2040%200%20M70%2022%20a34%2034%200%200%201%2052%200%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="" aria-hidden="true"><h1 id="title">Règles du géomètre</h1><button id="aide" aria-label="Aide" title="Mode d'emploi">❓<span>Aide</span></button><button id="dn" aria-label="Mode jour ou nuit" title="Basculer jour / nuit">🌙<span>Nuit</span></button><button id="vw" aria-label="Changer de vue" title="Basculer vue PC / téléphone">🖥️<span>Vue PC</span></button><button id="ctl" aria-label="Contrôle des documents" title="Contrôle des documents">📋<span>Docs</span></button></div></header>
+<header><div class="top"><button id="back" aria-label="Retour">← Retour</button><img class="hlogo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20140%20140%22%3E%3Crect%20width%3D%22140%22%20height%3D%22140%22%20rx%3D%2230%22%20fill%3D%22%23d35400%22/%3E%3Cpath%20d%3D%22M30%20112%20L30%2032%20L110%20112%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2096%20h16%20v16%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2244%22%20r%3D%2216%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2244%22%20r%3D%227%22%20fill%3D%22%23d35400%22/%3E%3Cpath%20d%3D%22M76%2030%20a26%2026%200%200%201%2040%200%20M70%2022%20a34%2034%200%200%201%2052%200%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" alt="" aria-hidden="true"><h1 id="title">GéoMémo</h1><button id="aide" aria-label="Aide" title="Mode d'emploi">❓<span>Aide</span></button><button id="dn" aria-label="Mode jour ou nuit" title="Basculer jour / nuit">🌙<span>Nuit</span></button><button id="vw" aria-label="Changer de vue" title="Basculer vue PC / téléphone">🖥️<span>Vue PC</span></button><button id="ctl" aria-label="Contrôle des documents" title="Contrôle des documents">📋<span>Docs</span></button></div></header>
 <main id="app"></main>
 <footer>Mémo tiré des cours BTS MGTMN – Les Charmilles (Grenoble), de la brochure OGE Copropriété 2022 et des supports GNSS / Leica Captivate. Ne remplace pas les textes officiels.</footer>
 
@@ -8323,7 +8323,7 @@ function cardPlus(th, r, q, open, withTag){
     <div class="src">Source : ${esc(r.src)}</div></div></details>`;
 }
 function home(){
-  titre.textContent = 'Règles du géomètre'; back.style.display = 'none';
+  titre.textContent = 'GéoMémo'; back.style.display = 'none';
   app.innerHTML = `<div class="addbar" role="button" tabindex="0" style="--c:#e8731a" data-id="ajouter"><span>➕</span><b>Ajouter un document</b></div>
   <div class="searchbox"><h3><span>🔎 Rechercher un document ou une règle</span><span class="rbadge" id="rbadge"></span></h3><input class="search" id="q" type="search" placeholder="Ex. carence, 1,80, gisement…">
   <div class="ffh"><span>Chercher dans :</span><button class="ffall" id="ffall">Tout décocher</button></div>
@@ -8623,7 +8623,7 @@ async function rgWord(y, btn){
     cl.querySelectorAll('.pcard').forEach(c=>{ const im=c.querySelector('img'), tx=c.querySelector('div'); c.outerHTML='<table class="nob"><tr><td>'+(im?im.outerHTML:'')+'</td><td>'+(tx?tx.innerHTML:'')+'</td></tr></table>'; });
     const th=cl.querySelector('.thead'); if(th){ const h=document.createElement('h1'); h.textContent=th.textContent.trim(); th.replaceWith(h); }
     cl.querySelectorAll('.syn-ch h3').forEach(h=>{ const n=document.createElement('h2'); n.innerHTML=h.innerHTML; h.replaceWith(n); });
-    const foot=document.createElement('p'); foot.textContent='Exporté depuis l\'appli « Règles du géomètre » le '+new Date().toLocaleDateString('fr-FR')+'.'; cl.appendChild(foot);
+    const foot=document.createElement('p'); foot.textContent='Exporté depuis l\'appli « GéoMémo » le '+new Date().toLocaleDateString('fr-FR')+'.'; cl.appendChild(foot);
     const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
     const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${rgDocx(cl,media)}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
     const H=(id,sz,col,bef,extra='')=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${id==='Title'?'Title':'heading '+id.slice(-1)}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${bef}" w:after="120"/>${extra}<w:outlineLvl w:val="${id==='Title'?0:+id.slice(-1)-1}"/></w:pPr><w:rPr><w:b/><w:color w:val="${col}"/><w:sz w:val="${sz}"/></w:rPr></w:style>`;
@@ -8646,7 +8646,7 @@ async function rgHtml(y, btn){
     cl.querySelectorAll('img[loading]').forEach(i=>i.removeAttribute('loading'));
     const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
     const html='<!DOCTYPE html><html lang="fr" class="t-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Synthèse '+esc(y.nom)+'</title><style>'+css+
-      '\nbody{background:#fff}#app{max-width:820px;margin:0 auto;padding:16px}</style></head><body><main id="app">'+cl.innerHTML+'<p class="syn-src">Exporté depuis l\'appli « Règles du géomètre » le '+new Date().toLocaleDateString('fr-FR')+'.</p></main></body></html>';
+      '\nbody{background:#fff}#app{max-width:820px;margin:0 auto;padding:16px}</style></head><body><main id="app">'+cl.innerHTML+'<p class="syn-src">Exporté depuis l\'appli « GéoMémo » le '+new Date().toLocaleDateString('fr-FR')+'.</p></main></body></html>';
     const r=await rgSave(rgName(y,'html'),html);
     btn.innerHTML = r==='ok' ? '✅ Page créée' : r==='declined' ? lab : '⚠️ Téléchargement impossible ici';
   }catch(e){ btn.innerHTML='⚠️ Export impossible'; }
@@ -8844,7 +8844,7 @@ function ctlPage(){
     R.forEach(x=>{ if(!x.docs.length) lines.push([++n,x.fam.nom,x.sf,'','','','','Aucun document pour l\'instant'].map(q).join(';'));
       x.docs.forEach(d=>lines.push([++n,x.fam.nom,x.sf,d.nom,d.type,d.statut,d.date||'',d.rem].map(q).join(';'))); });
     lines.push('');lines.push(['','Total documents',T.n].map(q).join(';'));
-    const fname='Documents_Regles_Geometre_'+new Date().toISOString().slice(0,10)+'.csv', txt='\ufeff'+lines.join('\r\n');
+    const fname='Documents_GeoMemo_'+new Date().toISOString().slice(0,10)+'.csv', txt='\ufeff'+lines.join('\r\n');
     const btn=document.getElementById('ctldl');
     let dl=null; try{ if(window.claude && typeof claude.use==='function') dl=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),3000))]); }catch(e){}
     if(dl){ try{ await dl.save({filename:fname,data:txt}); }catch(e){ if(e&&e.code!=='declined') btn.textContent='Téléchargement indisponible ici'; } return; }
@@ -8860,7 +8860,7 @@ function aidePage(){
   const rows=FAMILIES.map(f=>{ const l=f.themes.map(id=>{ const t=THEMES.find(x=>x.id===id); return t?t.nom:id; }); return `<tr><td><b>${f.ico} ${f.nom}</b></td><td>${l.length?l.join(', '):'<i>Vide, à remplir</i>'}</td></tr>`; }).join('');
   app.innerHTML=`<div class="aide">
   <h2>❓ Mode d'emploi</h2>
-  <p class="lead">« Règles du géomètre » est un aide-mémoire de poche : les cours de BTS découpés en règles courtes et en cours argumentés, consultables sur téléphone, même sur le terrain sans réseau.</p>
+  <p class="lead">« GéoMémo » est un aide-mémoire de poche : les cours de BTS découpés en règles courtes et en cours argumentés, consultables sur téléphone, même sur le terrain sans réseau.</p>
   <h3>Ce qu'elle contient</h3>
   <p>L'appli range <b>${nR} fiches de règles</b> et <b>${nS} synthèses de cours</b> en ${FAMILIES.length} familles, chacune avec sa couleur.</p>
   <table><tr><th>Famille</th><th>Sous-familles</th></tr>${rows}</table>
@@ -8928,7 +8928,7 @@ function qzCours(q){
 }
 function quizHome(fid){
   const F=FAMILIES.find(f=>f.id===fid), QZ=QUIZ.filter(z=>z.fam===fid); if(!F||!QZ.length){ location.hash='divers'; return; }
-  titre.textContent='Règles du géomètre'; backTo='divers'; back.style.display='block';
+  titre.textContent='GéoMémo'; backTo='divers'; back.style.display='block';
   const tot=QZ.reduce((a,z)=>a+z.q.length,0);
   app.innerHTML=`<div class="thead" style="--c:${F.c}"><span class="ico">🎯</span><h2>Quiz : ${esc(F.nom)}</h2></div>
   <p class="help">${tot} questions, au moins 20 par sous-famille. La réponse passe au vert si elle est juste, au rouge sinon. Bilan à la fin avec les erreurs expliquées.</p>

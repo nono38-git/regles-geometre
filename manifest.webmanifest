@@ -1,6 +1,6 @@
 {
-  "name": "Règles du géomètre",
-  "short_name": "Règles géomètre",
+  "name": "GéoMémo",
+  "short_name": "GéoMémo",
   "description": "Mémo hors connexion des règles et cours du géomètre-topographe",
   "lang": "fr",
   "start_url": "./",

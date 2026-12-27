@@ -1,4 +1,4 @@
-# Règles du géomètre
+# GéoMémo
 
 Mémo hors connexion des règles et cours du géomètre-topographe (BTS MGTMN).
 
