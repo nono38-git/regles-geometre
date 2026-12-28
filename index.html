@@ -8691,7 +8691,7 @@ function theme(th){
    ${th.note?(th.nmeta?`<p class="help">${esc(th.nmeta)}</p>`:'')+th.note.map((c,i)=>`<section class="syn-ch note nofx" id="nt${i}" style="--c:${th.c}">${c.t?`<h3>${esc(c.t)}</h3>`:''}${c.h}</section>`).join(''):''}
    <div class="rg-noexp">${docsSection(th)}</div>
    ${th.vide && !(isNote(th.id)&&docsFor(th.id).length) ? `<div class="vide">Pas encore de contenu.<br>${isNote(th.id)?'Envoie tes notes à Claude pour les insérer ici.':'Envoie les cours de ce thème à Claude pour ajouter les règles et la synthèse.'}</div>` : ''}
-   ${th.regles.map((r,i)=>card(th,r,'',i===0,false)).join('')}
+   ${th.regles.map((r,i)=>card(th,r,'',false,false)).join('')}
    ${SYNTHESES.find(y=>y.id===th.id) ? `<h3 class="plus-h" id="syn" style="--c:${th.c}">📖 Synthèse de cours</h3>
    <p class="plus-intro">Le cours complet résumé, chapitre par chapitre, avec les schémas et captures d'écran.</p>
    <button class="theme tile-syn" style="--c:${th.c}" data-id="synthese-${th.id}"><span class="ico">📖</span><span><b>Ouvrir la synthèse ${th.nom}</b><br><small>${SYNTHESES.find(y=>y.id===th.id).ch.length} chapitres</small></span></button>` : ''}
@@ -8922,7 +8922,7 @@ async function rgWord(y, btn, ret){
   try{
     await new Promise(r=>setTimeout(r,60));
     const src=document.getElementById('app'), cl=src.cloneNode(true);
-    cl.querySelectorAll('.chips,.expbar,.tsearch,#tres,.rg-noexp,.xo').forEach(e=>e.remove());
+    cl.querySelectorAll('.chips,.chsel,.expbar,.tsearch,#tres,.rg-noexp,.xo').forEach(e=>e.remove());
     const par = t => /[\s+−\-×]/.test(t.trim()) ? '('+t.trim()+')' : t.trim();
     cl.querySelectorAll('.frac').forEach(f=>{ const n=f.querySelector('.num'), d=f.querySelector('.den'); f.replaceWith(document.createTextNode(par(n?n.textContent:'')+'/'+par(d?d.textContent:''))); });
     const media=[];
@@ -8960,7 +8960,7 @@ async function rgHtml(y, btn){
   const lab=btn.innerHTML; btn.disabled=true; btn.innerHTML='⏳ Préparation…';
   try{
     const cl=document.getElementById('app').cloneNode(true);
-    cl.querySelectorAll('.chips,.expbar,.tsearch,#tres,.rg-noexp,.xo').forEach(e=>e.remove());
+    cl.querySelectorAll('.chips,.chsel,.expbar,.tsearch,#tres,.rg-noexp,.xo').forEach(e=>e.remove());
     cl.querySelectorAll('img[loading]').forEach(i=>i.removeAttribute('loading'));
     const css=[...document.querySelectorAll('style:not([id])')].map(s=>s.textContent).join('\n');
     const html='<!DOCTYPE html><html lang="fr" class="t-day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(y.titre||('Synthèse '+y.nom))+'</title><style>'+css+
@@ -9016,10 +9016,10 @@ function synPage(y){
   backTo = y.id; buildFigs(); back.style.display='block';
   const body = h => h.replace(/\[\[svg:(\w+)\|([^\]]*)\]\]/g,(m,k,cap)=>`<figure class="fig">${SVGS[k]||''}<figcaption class="nz">${esc(cap)}</figcaption></figure>`).replace(/\[\[(\w+)\]\]/g,(m,k)=> (y.figs&&y.figs[k]&&IMG[k]) ? `<figure class="fig"><img src="${IMG[k]}" alt="" loading="lazy"><figcaption>${esc(y.figs[k])}</figcaption></figure>` : figHTML(k));
   app.innerHTML = `<div class="thead" style="--c:${y.c}"><span class="ico">${y.ico}</span><h2>Synthèse ${y.nom}</h2><div class="expbar"><button id="exbtn" aria-expanded="false" aria-label="Exporter la synthèse" title="Exporter la synthèse"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5.5 3h17.3L28 8.2V27a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1.5-2z" style="fill:#fff"/><path d="M9 3h12.5v8.2a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1z" style="fill:#c9d6ea"/><rect x="16.6" y="4.6" width="3" height="6" rx=".6" style="fill:#1e4fae"/><rect x="7.5" y="16" width="17" height="10.5" rx="1.2" style="fill:#e8f0fc;stroke:#9db6e0;stroke-width:.8"/><path d="M10.3 19.6h11.4M10.3 23h8" style="fill:none;stroke:#2f6fe0;stroke-width:1.6;stroke-linecap:round"/></svg></button><div class="exmenu" id="exmenu" hidden><div class="exttl">Exporter la synthèse</div><button id="exw">📄 Word (.docx)</button><button id="exp">🖨️ PDF / Imprimer</button><button id="exh">🌐 Page web (.html)</button></div></div></div>
-  <div class="chips wrap">${y.ch.map((c,i)=>`<button class="chip" data-i="${i}">${c.t}</button>`).join('')}</div>
+  <select class="chsel" id="chsel" aria-label="Aller au chapitre" style="--c:${y.c}"><option value="">📑 Aller au chapitre… </option>${y.ch.map((c,i)=>`<option value="${i}">${esc(String(c.t).replace(/<[^>]*>/g,''))}</option>`).join('')}</select>
   ${y.ch.map((c,i)=>`<section class="syn-ch" id="ch${i}" style="--c:${y.c}"><h3>${c.t}</h3>${body(c.h)}</section>`).join('')}
   <p class="syn-src">Sources : ${y.sources.map(esc).join(' · ')}</p>`;
-  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>document.getElementById('ch'+c.dataset.i).scrollIntoView({behavior:'smooth',block:'start'}));
+  { const cs=document.getElementById('chsel'); cs.onchange=()=>{ const v=cs.value; cs.value=''; if(v!=='') document.getElementById('ch'+v).scrollIntoView({behavior:'smooth',block:'start'}); }; }
   { const xb=document.getElementById('exbtn'), xm=document.getElementById('exmenu');
     const close=()=>{ xm.hidden=true; xb.setAttribute('aria-expanded','false'); xb.classList.remove('open'); };
     xb.onclick=e=>{ e.stopPropagation(); const o=xm.hidden; xm.hidden=!o; xb.setAttribute('aria-expanded',String(o)); xb.classList.toggle('open',o); };
